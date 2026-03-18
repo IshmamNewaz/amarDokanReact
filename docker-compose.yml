@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: AmarDokan_backend/Dockerfile
+    container_name: amardokan_backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./AmarDokan_backend:/app
+    restart: always
+    networks:
+      - amardokan_net
+
+  frontend:
+    build: ./AmarDokan_frontend
+    container_name: amardokan_frontend
+    ports:
+      - "8181:80"
+    restart: always
+    networks:
+      - amardokan_net
+
+  caddy:
+    image: caddy:latest
+    container_name: amardokan_caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - amardokan_net
+      - kasm_default
+      - kasm_default_network
+
+networks:
+  amardokan_net:
+    driver: bridge
+  kasm_default:
+    external: true
+  kasm_default_network:
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:

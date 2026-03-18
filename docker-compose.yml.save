@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: ./AmarDokan_backend
+    container_name: amardokan_backend
+    ports:
+      - "3000:3000"
+    restart: always
+
+  frontend:
+    build: ./AmarDokan_frontend
+    container_name: ama

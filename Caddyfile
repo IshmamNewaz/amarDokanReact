@@ -1,0 +1,28 @@
+# === Frontend ===
+rantassuperfood.com {
+    reverse_proxy amardokan_frontend:80
+}
+
+# === Backend API ===
+api.rantassuperfood.com {
+    reverse_proxy amardokan_backend:3000
+}
+
+# Ntfy service
+notify.mrudoy.me {
+    reverse_proxy ntfy:80
+}
+
+desktop.mrudoy.me {
+    reverse_proxy webtop:3000
+    basicauth {
+        admin $2a$14$I88trtn8u6wu3F8CFD/DOuqgXNXKQlaUxU9CE3QmP/8Co7Bmz1cQe
+    }
+}
+kasm.mrudoy.me {
+    reverse_proxy kasm_proxy:8443 {
+        transport http {
+            tls_insecure_skip_verify
+        }
+    }
+}
